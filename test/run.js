@@ -23,7 +23,7 @@ function rec(name, ok, detail = '') {
 
 // Basit statik sunucu; config.js isteğe göre Client ID ile değiştirilebilir.
 let fakeClientId = '';
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.apk': 'application/vnd.android.package-archive' };
 const server = http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   let p = decodeURIComponent(u.pathname);
@@ -137,6 +137,25 @@ const server = http.createServer((req, res) => {
     rec('Tanı özetinde cihaz kimliği yok', !leak);
     await page.screenshot({ path: path.join(OUT, 'cihaz-testi-1280x720.png'), fullPage: true });
     rec('Cihaz testinde sayfa hatası yok', errs.length === 0, errs.join(' | '));
+    await ctx.close();
+  }
+
+  /* ---------------- 3a. İndirme testi ---------------- */
+  {
+    const ctx = await browser.newContext({ viewport: { width: 800, height: 480 }, acceptDownloads: true });
+    const page = await ctx.newPage();
+    await page.goto(`${BASE}#/test`);
+    const [d1] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }), page.click('#dlTxt')]);
+    const t1 = fs.readFileSync(await d1.path(), 'utf8');
+    rec('İndirme testi: metin dosyası iniyor', d1.suggestedFilename() === 't10f-deneme.txt' && /indirme denemesi/.test(t1), d1.suggestedFilename());
+    const [d2] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }), page.click('#dlApk')]);
+    const b2 = fs.readFileSync(await d2.path());
+    const src = fs.readFileSync(path.join(ROOT, 'indir', 't10f-deneme.apk'));
+    rec('İndirme testi: deneme APK bozulmadan iniyor', d2.suggestedFilename() === 't10f-deneme.apk' && b2.equals(src) && b2.slice(0, 2).toString() === 'PK', `${b2.length} bayt`);
+    const labels = await page.textContent('#noteList');
+    rec('İndirme aşamaları notlarda', /Metin dosyası indi/.test(labels) && /Deneme APK indi/.test(labels) && /T10F Deneme/.test(labels));
+    await page.locator('#dlApk').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: path.join(OUT, 'indirme-testi-800x480.png') });
     await ctx.close();
   }
 

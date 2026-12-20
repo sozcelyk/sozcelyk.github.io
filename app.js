@@ -67,6 +67,9 @@
     ['panel', 'Panel açıldı, iki kutu kaydırmasız sığdı'],
     ['kamera', 'Kabin kamerası önizlemesi görüldü'],
     ['mikrofon', 'Mikrofon seviyesi hareket etti'],
+    ['indir', 'Metin dosyası indi'],
+    ['apk_indir', 'Deneme APK indi'],
+    ['apk_kur', 'APK kuruldu, "T10F Deneme" açıldı'],
     ['wa_acildi', 'WhatsApp Web resmî sayfası açıldı'],
     ['wa_qr', 'QR çıktı, telefonla giriş yapıldı'],
     ['wa_arama', 'Görüntülü arama simgesi var'],
@@ -502,6 +505,8 @@
       });
       $('#camSel').addEventListener('change', () => { if (camStream) startCam(); });
       $('#micSel').addEventListener('change', () => { if (micStream) startMic(); });
+      $('#dlTxt').addEventListener('click', () => toast('İndirme istendi. Hiçbir şey olmadıysa bu tarayıcı dosya indirmiyor.', 6000));
+      $('#dlApk').addEventListener('click', () => toast('APK istendi. İndiyse açmayı dene; olmadıysa bu tarayıcı indirmiyor.', 6000));
       $('#toNotes').addEventListener('click', () => $('#notesCard').scrollIntoView({ behavior: 'smooth', block: 'start' }));
       document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => {
         const id = b.dataset.set;

@@ -1,0 +1,2 @@
+T10F panel indirme denemesi.
+Bu dosya indiyse aracın tarayıcısı dosya indirebiliyor.

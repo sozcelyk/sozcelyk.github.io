@@ -15,5 +15,9 @@ Düz HTML/CSS/JS; derleme yok. Veri toplamaz, sunucuya bir şey göndermez.
 3. Client ID'yi `config.js` içindeki `spotifyClientId` alanına yaz. Client secret hiçbir dosyaya konmaz (PKCE).
 4. Premium hesap gerekir.
 
+## İndirme testi
+
+Cihaz testi ekranında iki bağlantı var: `indir/deneme.txt` ve `indir/t10f-deneme.apk`. Araç tarayıcısının dosya indirip indiremediğini ve APK kurulumuna izin verip vermediğini gösterir. APK hiçbir izin istemez, açılınca yalnız "APK kuruldu ve açıldı" yazar (paket `com.selmanozcelik.t10fdeneme`). Kaynağı `test/apk/`, yeniden derlemek için `test/apk/build.sh`.
+
 ## Geri alma
 Önceki sürüme dönmek için `git revert <commit>` ve push. Yayını tamamen kapatmak için depo ayarlarından Pages'i kapat ya da depoyu sil.
