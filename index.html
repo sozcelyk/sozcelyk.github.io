@@ -2,15 +2,25 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script>
+/* Google Çeviri üzerinden (….translate.goog) açıldıysa asıl adrese geç: bağlantılar ve Spotify girişi orada bozulur. */
+(function () {
+  var h = location.hostname, s = '.translate.goog';
+  if (h.length > s.length && h.slice(-s.length) === s) {
+    var o = h.slice(0, -s.length).replace(/--/g, '\u0000').replace(/-/g, '.').replace(/\u0000/g, '-');
+    location.replace('https:/' + '/' + o + '/' + (location.hash || ''));
+  }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d10">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Araç Paneli</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d10'/%3E%3Crect x='5' y='8' width='10' height='16' rx='3' fill='%2325d366'/%3E%3Crect x='17' y='8' width='10' height='16' rx='3' fill='%231ed760' opacity='.7'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="app.css?v=1.0.2">
-<script src="config.js?v=1.0.2"></script>
-<script src="app.js?v=1.0.2" defer></script>
+<link rel="stylesheet" href="app.css?v=1.0.3">
+<script src="config.js?v=1.0.3"></script>
+<script src="app.js?v=1.0.3" defer></script>
 </head>
 <body>
 
@@ -32,7 +42,7 @@
   <div class="bar">
     <a class="btn" href="#/test">Cihaz testi</a>
     <button class="btn" id="fsBtn" type="button" hidden>Tam ekran</button>
-    <span class="meta" id="homeMeta">v1.0.2</span>
+    <span class="meta" id="homeMeta">v1.0.3</span>
   </div>
   <p class="hint">Ortak araçta işin bitince: telefonda WhatsApp → Bağlı cihazlar → bu oturumdan çıkış yap.</p>
 </main>

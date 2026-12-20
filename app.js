@@ -289,6 +289,9 @@
         storage: store.ok,
         screen: `${window.innerWidth}×${window.innerHeight} @${(window.devicePixelRatio || 1).toFixed(2)}`,
         ua: navigator.userAgent,
+        // Yalnız tarayıcı kimlik metnine (UA) göre: Android WebView 'wv' işareti taşır.
+        uaWebView: /\bwv\b/.test(navigator.userAgent),
+        uaMobile: /Mobile/i.test(navigator.userAgent),
       };
       checks = c;
       renderChecks();
@@ -319,6 +322,8 @@
         li('Widevine (Spotify için)', c.wv.ok ? 'var' : `yok (${c.wv.err})`, c.wv.ok ? 'ok' : 'warn'),
         li('Tam ekran', c.fs ? 'destekleniyor' : 'yok', c.fs ? 'ok' : ''),
         li('Kalıcı depolama', c.storage ? `var (ilk açılış ${fmtTime(visits.first)})` : 'yok', c.storage ? 'ok' : 'warn'),
+        li('Gömülü tarayıcı (UA\'ya göre)', c.uaWebView ? 'evet, Android WebView (wv)' : 'işaret yok', c.uaWebView ? 'warn' : ''),
+        li('Mobil kimlik (UA)', c.uaMobile ? 'evet' : 'hayır'),
         li('Ekran', c.screen),
         li('Tarayıcı', c.ua),
       );
@@ -556,7 +561,7 @@
       L.push(`HTTPS ${c.https ? 'evet' : 'hayır'} · güvenli bağlam ${c.secure ? 'evet' : 'hayır'} · getUserMedia ${c.gum ? 'var' : 'yok'} · RTCPeerConnection ${c.rtc.ok ? `var (${c.rtc.cand} aday)` : `yok (${c.rtc.err})`}`);
       L.push(`İzin durumu: kamera ${c.permCam} · mikrofon ${c.permMic}`);
       L.push(`Widevine ${c.wv.ok ? 'var' : `yok (${c.wv.err})`} · tam ekran ${c.fs ? 'var' : 'yok'} · depolama ${c.storage ? 'kalıcı' : 'yok'}`);
-      L.push(`Ekran ${c.screen}`);
+      L.push(`Ekran ${c.screen} · UA: WebView ${c.uaWebView ? 'evet (wv)' : 'işaret yok'} · mobil ${c.uaMobile ? 'evet' : 'hayır'}`);
     }
     const one = (x, name) => {
       if (!x) return `${name}: denenmedi`;

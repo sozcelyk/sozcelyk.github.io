@@ -1,6 +1,6 @@
 /* Panel ayarları. Yalnız bu dosyayı değiştirmek yeterli. */
 window.PANEL_CONFIG = {
-  version: '1.0.2',
+  version: '1.0.3',
 
   /* Spotify Developer uygulamasının Client ID'si. Gizli değildir.
      Client secret buraya ya da başka bir dosyaya ASLA konmaz (PKCE akışı secret istemez). */
