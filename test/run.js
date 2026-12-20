@@ -31,7 +31,8 @@ const server = http.createServer((req, res) => {
   const f = path.join(ROOT, p);
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end('404'); return; }
   let body = fs.readFileSync(f);
-  if (p === '/config.js' && fakeClientId) body = Buffer.from(String(body).replace("spotifyClientId: ''", `spotifyClientId: '${fakeClientId}'`));
+  // Testte gerçek Client ID kullanılmaz: kurulum-eksik ya da sahte kimlik.
+  if (p === '/config.js') body = Buffer.from(String(body).replace(/spotifyClientId: '[^']*'/, `spotifyClientId: '${fakeClientId}'`));
   res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
   res.end(body);
 });
