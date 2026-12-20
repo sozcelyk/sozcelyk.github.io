@@ -1,0 +1,22 @@
+'use strict';
+const path = require('path');
+const { chromium } = require('playwright');
+const EXE = `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1200/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
+const UA = 'Mozilla/5.0 (Linux; Android 12; Car Build/SP1A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.6099.230 Mobile Safari/537.36';
+(async () => {
+  const b = await chromium.launch({ executablePath: EXE });
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 720 }, userAgent: UA, locale: 'tr-TR' });
+  const p = await ctx.newPage();
+  await p.goto('https://translate.google.com/?sl=auto&tl=tr&text=sozcelyk.github.io&op=translate', { waitUntil: 'load' });
+  const a = p.locator('a', { hasText: 'sozcelyk.github.io' }).first();
+  await a.waitFor({ timeout: 15000 });
+  const info = await a.evaluate((el) => ({ href: el.href, target: el.target }));
+  console.log('çıktı bağlantısı:', info);
+  const [popup] = await Promise.all([ctx.waitForEvent('page', { timeout: 8000 }).catch(() => null), a.click()]);
+  const tgt = popup || p;
+  await tgt.waitForLoadState('load').catch(() => {});
+  await tgt.waitForTimeout(4000);
+  console.log('açılan:', popup ? 'yeni sekme' : 'aynı sekme', '| son adres:', tgt.url());
+  await tgt.screenshot({ path: path.join(__dirname, 'out', 'ceviri-2.png') });
+  await b.close();
+})().catch((e) => { console.error(e.message); process.exit(1); });
