@@ -1091,9 +1091,13 @@
       setStage('login', 'run', 'Hesap denetleniyor');
       try {
         const me = await api('/me');
-        isPremium = me && me.product === 'premium';
-        setStage('login', 'ok', isPremium ? 'Premium' : `hesap türü: ${me && me.product}`);
-        notes.set('sp_giris', 'gecti', `otomatik${isPremium ? ' · Premium' : ` · hesap türü ${me && me.product}`}`);
+        // Spotify, Personal katmandaki uygulamalara 'product' alanını artık göndermiyor (2026).
+        // Alan yoksa engelleme yok; Premium denetimini oynatıcının account_error olayı yapar.
+        const product = me && typeof me.product === 'string' ? me.product : '';
+        isPremium = product ? product === 'premium' : null;
+        const label = product ? `hesap türü ${product}` : 'hesap türü bildirilmedi; Premium denetimini oynatıcı yapar';
+        setStage('login', 'ok', label);
+        notes.set('sp_giris', 'gecti', `otomatik · ${label}`);
       } catch (e) {
         setStage('login', 'err', e.message);
         notes.set('sp_giris', 'kaldi', `${KIND[e.kind] || 'hata'}: ${e.message}`);

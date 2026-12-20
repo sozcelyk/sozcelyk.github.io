@@ -248,7 +248,7 @@ const server = http.createServer((req, res) => {
       const u = new URL(r.request().url());
       apiCalls.push(`${r.request().method()} ${u.pathname}${u.search}`);
       const hdr = { 'access-control-allow-origin': '*' };
-      if (u.pathname === '/v1/me') return r.fulfill({ status: 200, headers: hdr, contentType: 'application/json', body: JSON.stringify({ id: 'u', product: 'premium' }) });
+      if (u.pathname === '/v1/me') return r.fulfill({ status: 200, headers: hdr, contentType: 'application/json', body: JSON.stringify({ id: 'u', type: 'user' }) }); // gerçek yanıtta product alanı yok
       if (u.pathname === '/v1/me/playlists') return r.fulfill({ status: 200, headers: hdr, contentType: 'application/json', body: JSON.stringify({ items: [{ id: 'p1', name: 'Yol Listesi', uri: 'spotify:playlist:p1', images: [], items: { total: 12 } }, { id: 'p2', name: 'Sabah', uri: 'spotify:playlist:p2', images: [], tracks: { total: 5 } }], next: null }) });
       if (u.pathname === '/v1/me/player/play') return r.fulfill({ status: 204, headers: hdr });
       return r.fulfill({ status: 404, headers: hdr, contentType: 'application/json', body: '{"error":{"status":404,"message":"yok"}}' });
